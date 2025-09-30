@@ -1,18 +1,21 @@
-//your code here!
-let list = document.querySelector("#infi-list");
-let count = 0;
-function addItem(n){
-for(let i=0;i<n;i++){
-	count++;
-	let li = document.createElement("li");
-	list.appendChild(li);
-}
+const list = document.getElementById("list"); // assume list has id="list"
+let count = 1;
+
+// Function to add list items
+function addItems(num) {
+  for (let i = 0; i < num; i++) {
+    const li = document.createElement("li");
+    li.textContent = `Item ${count++}`;
+    list.appendChild(li);
+  }
 }
 
-addItem(10);
+// Add 10 items by default
+addItems(10);
 
-window.addEventListener("scroll",()=>{
-	 if (window.innerHeight + window.scrollY >= document.body.offsetHeight) {
+// Detect when user scrolls to bottom
+window.addEventListener("scroll", () => {
+  if (window.innerHeight + window.scrollY >= document.body.offsetHeight) {
     addItems(2);
   }
-})
+});
